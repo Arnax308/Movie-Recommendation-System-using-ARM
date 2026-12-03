@@ -20,6 +20,9 @@ from src.data_loader import download_dataset  # noqa: E402
 # fewer partitions means fewer of those. See the notebook's setup section.
 NUM_PARTITIONS = 2 if os.name == "nt" else 8
 SEED = 42
+# MovieLens-small fits comfortably in 1 GB. Keep the default small so the app also runs on
+# hosts with ~2-3 GB of RAM (e.g. Streamlit Community Cloud); override with SPARK_DRIVER_MEMORY.
+DRIVER_MEMORY = os.environ.get("SPARK_DRIVER_MEMORY", "1g")
 
 
 def _ship_by_value():
@@ -33,7 +36,7 @@ def get_spark():
     spark = (SparkSession.builder
              .master("local[*,4]")       # all cores; retry a failed task up to 4 times
              .appName("BigData-Algorithm-Lab")
-             .config("spark.driver.memory", "4g")
+             .config("spark.driver.memory", DRIVER_MEMORY)
              .config("spark.driver.extraJavaOptions", "-Xss16m")
              .config("spark.sql.shuffle.partitions", str(NUM_PARTITIONS))
              .config("spark.default.parallelism", str(NUM_PARTITIONS))

@@ -140,6 +140,8 @@ streamlit run app.py
 
 The first visit to each page takes 15–30 s while Spark starts and prepares data; after that, results are cached. DIC is the slow miner (30 s to a few minutes, depending on support).
 
+To host the UI on **Streamlit Community Cloud**, deploy this repo with `app.py` as the main file and Python 3.12. `packages.txt` installs Java 17 for Spark, and the MovieLens data downloads on first start. The Spark driver uses 1 GB by default; set the `SPARK_DRIVER_MEMORY` environment variable to change it.
+
 **CLI** — run the full pipeline from the terminal:
 
 ```bash
